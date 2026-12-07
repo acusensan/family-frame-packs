@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b12">
+  <title>Frame Packs</title>
+  <style>
+:root{color-scheme:dark;--bg:#11110f;--text:#f5f1e8;--muted:#aaa59b;--accent:#d7b98e;--glass:rgba(255,255,255,.09);--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}body{margin:0;min-width:320px;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}.ambient{position:fixed;inset:0;overflow:hidden;pointer-events:none}.ambient i{position:absolute;width:55vw;aspect-ratio:1;border-radius:50%;filter:blur(70px);opacity:.2}.ambient i:nth-child(1){background:#7c6f5e;left:-25vw;top:-10vw}.ambient i:nth-child(2){background:#42504d;right:-30vw;top:35vh}.ambient i:nth-child(3){background:#8c7257;left:15vw;bottom:-35vw}.app-shell{position:relative;width:min(100%,520px);margin:auto;padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 48px)}.glass{background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.055));border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.19),0 18px 50px rgba(0,0,0,.26);backdrop-filter:blur(22px) saturate(1.35);-webkit-backdrop-filter:blur(22px) saturate(1.35)}.topbar{position:sticky;z-index:20;top:calc(env(safe-area-inset-top) + 8px);display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:20px}.eyebrow{margin:0;color:var(--accent);font-size:.59rem;font-weight:900;letter-spacing:.18em}.topbar h1{margin:2px 0 0;font-family:Georgia,serif;font-size:1.55rem;font-weight:500;letter-spacing:-.035em}.icon-button,.small-button,.text-button{border:0;color:#fff;cursor:pointer}.icon-button{min-width:58px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.1);font-weight:900}.pack-browser{padding:24px 2px 0}.section-title{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}.section-title h2{margin:3px 0 0;font-family:Georgia,serif;font-size:1.45rem;font-weight:500;letter-spacing:-.025em}.muted{color:var(--muted);font-size:.75rem}.pack-tabs{display:flex;gap:10px;margin:14px -14px 0;padding:0 14px 8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}.pack-tabs::-webkit-scrollbar{display:none}.pack-tab{position:relative;flex:0 0 126px;height:78px;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#171924;color:#fff;cursor:pointer;scroll-snap-align:start}.pack-tab img{width:100%;height:100%;object-fit:cover;opacity:.72}.pack-tab span{position:absolute;inset:auto 9px 8px;text-align:left;font-size:.72rem;font-weight:900;text-shadow:0 2px 9px #000}.pack-tab[aria-selected="true"]{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 35%,transparent)}.opening-stage{position:relative;min-height:530px;display:grid;place-items:center;align-content:center;padding:25px 0 16px;perspective:1200px}.pack-wrap{position:relative;width:min(72vw,330px);aspect-ratio:.69;filter:drop-shadow(0 35px 36px rgba(0,0,0,.48));transform-style:preserve-3d}.pack{position:absolute;inset:0;padding:0;overflow:visible;border:0;border-radius:25px;background:transparent;color:#fff;cursor:pointer;touch-action:none;transform-style:preserve-3d}.pack>img{width:100%;height:100%;object-fit:cover;border-radius:25px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}.pack-glass{position:absolute;inset:0;border:1px solid rgba(255,255,255,.43);border-radius:25px;background:linear-gradient(130deg,rgba(255,255,255,.28),transparent 30%,rgba(255,255,255,.06) 65%,rgba(255,255,255,.22));box-shadow:inset 0 0 35px rgba(255,255,255,.12)}.pack-copy{position:absolute;left:18px;right:18px;bottom:32px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;text-shadow:0 3px 15px #000}.pack-copy small{padding:5px 8px;border-radius:999px;background:rgba(0,0,0,.55);font-size:.55rem;font-weight:900;letter-spacing:.15em}.pack-copy strong{margin-top:8px;font-family:Georgia,serif;font-size:2rem;font-weight:500;line-height:.95;letter-spacing:-.045em}.pack-copy em{margin-top:7px;font-size:.68rem;font-style:normal;font-weight:800}.tear-line{position:absolute;left:0;right:0;top:16%;border-top:2px dashed rgba(255,255,255,.6)}.pack-top{position:absolute;z-index:6;left:0;right:0;top:0;height:17%;border-radius:25px 25px 4px 4px;background:linear-gradient(150deg,rgba(255,255,255,.28),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(12px);transform-origin:left center;pointer-events:none}.hold-ring{position:absolute;z-index:7;left:50%;top:50%;width:82px;aspect-ratio:1;translate:-50% -50%;border:5px solid rgba(255,255,255,.24);border-radius:50%;background:rgba(0,0,0,.2);backdrop-filter:blur(8px);display:grid;place-items:center;opacity:0;transition:.18s}.hold-ring span{width:62px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--accent) var(--progress,0%),transparent 0);mask:radial-gradient(circle,transparent 58%,#000 60%)}.pack.holding .hold-ring{opacity:1}.pack.holding{animation:charge .18s infinite alternate}@keyframes charge{to{transform:translate3d(2px,-2px,0) rotate(.6deg) scale(1.012)}}.pack.ripping{animation:packBurst 1.15s cubic-bezier(.15,.75,.2,1) forwards}.pack.ripping .pack-top{animation:tearTop .72s cubic-bezier(.1,.75,.2,1) forwards}.pack.ripping .hold-ring{opacity:0}@keyframes tearTop{30%{transform:rotate(-8deg) translate(-5px,-3px)}100%{transform:translate(-110px,-190px) rotate(-65deg);opacity:0}}@keyframes packBurst{0%{transform:scale(1)}25%{transform:scale(1.08) rotate(-2deg)}55%{transform:scale(.94) rotate(3deg)}100%{transform:translateY(200px) scale(.7) rotate(-8deg);opacity:0;filter:blur(8px)}}.primary-button{position:relative;z-index:5;width:min(78%,290px);min-height:52px;border:1px solid rgba(255,255,255,.32);border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 78%,white),var(--accent));color:#06080c;font-weight:950;box-shadow:0 14px 34px color-mix(in srgb,var(--accent) 22%,transparent);cursor:pointer;touch-action:none}.instruction{margin:0;color:var(--muted);font-size:.72rem}.flash{position:fixed;z-index:50;inset:0;background:#fff;opacity:0;pointer-events:none}.flash.active{animation:flash .65s}@keyframes flash{0%,100%{opacity:0}20%{opacity:.95}45%{opacity:.15}}.particle-layer{position:absolute;z-index:8;inset:20% 0;pointer-events:none}.particle{position:absolute;left:50%;top:45%;width:8px;aspect-ratio:1;border-radius:50%;background:var(--accent);box-shadow:0 0 16px var(--accent);animation:particle 1s ease-out forwards}@keyframes particle{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}.reveal-section,.collection-section{padding:28px 2px 0}.hidden{display:none}.small-button{padding:10px 13px;border-radius:13px;background:rgba(255,255,255,.11);border:1px solid var(--line);font-size:.72rem;font-weight:850}.reveal-deck{position:relative;height:min(116vw,590px);margin-top:18px}.photo-card{overflow:hidden;border-radius:22px}.reveal-deck .photo-card{position:absolute;left:50%;top:50%;width:min(72vw,320px);translate:-50% -50%;opacity:0;transform:translateY(110px) scale(.65) rotate(var(--angle));animation:deal .72s cubic-bezier(.15,.82,.22,1) forwards;animation-delay:var(--delay)}@keyframes deal{to{opacity:1;transform:translate(var(--spread),var(--rise)) scale(1) rotate(var(--angle))}}.photo-frame{position:relative;aspect-ratio:.76;overflow:hidden;background:#171924}.photo-frame img{width:100%;height:100%;object-fit:cover;display:block}.rarity{position:absolute;z-index:3;top:10px;right:10px;padding:6px 9px;border-radius:999px;background:rgba(5,6,10,.58);border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(10px);font-size:.52rem;font-weight:950;letter-spacing:.11em}.holo{position:absolute;inset:-40%;background:conic-gradient(transparent,rgba(255,255,255,.62),transparent 25%);opacity:0;mix-blend-mode:overlay}.legendary .holo{opacity:1;animation:holo 2.4s linear infinite}@keyframes holo{to{rotate:360deg}}.photo-copy{padding:12px 13px 15px}.photo-copy p{margin:0;color:var(--accent);font-size:.58rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}.photo-copy h3{margin:4px 0 0;font-size:1rem;letter-spacing:-.035em}.collection-section{margin-top:16px}.text-button{padding:8px;background:transparent;color:var(--muted);text-decoration:underline}.collection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}.collection-grid .photo-card{min-width:0}.collection-grid .photo-copy{padding:9px}.collection-grid .photo-copy h3{font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.collection-grid .photo-frame{aspect-ratio:.83}.empty{grid-column:1/-1;padding:30px 18px;border:1px dashed var(--line);border-radius:18px;text-align:center;color:var(--muted);font-size:.8rem}button:focus-visible{outline:3px solid #fff;outline-offset:3px}@media(min-width:700px){body{padding:30px}.app-shell{border-radius:32px}.collection-grid{grid-template-columns:repeat(3,1fr)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+.hold-ring{display:none!important}.rip-track{position:absolute;z-index:10;left:8px;right:8px;top:calc(16% - 19px);height:38px;border-radius:20px;background:rgba(15,14,12,.46);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(12px);box-shadow:inset 0 1px 5px rgba(0,0,0,.4)}.rip-tab{position:absolute;left:3px;top:3px;width:62px;height:30px;display:grid;place-items:center;border-radius:16px;background:#eee7dc;color:#211e19;font-size:.57rem;font-weight:950;letter-spacing:.14em;box-shadow:0 6px 16px rgba(0,0,0,.4);transform:translateX(var(--rip-x,0px));touch-action:none}.pack.rip-ready{animation:subtleShake .12s infinite alternate}@keyframes subtleShake{to{transform:translateX(1px) rotate(.25deg)}}.pack.ripping .rip-track{animation:ripTrackOut .28s forwards}.pack.ripping .pack-top{animation:photoTearTop .95s cubic-bezier(.12,.72,.15,1) forwards}.pack.ripping>img,.pack.ripping .pack-glass,.pack.ripping .pack-copy{clip-path:polygon(0 17%,100% 17%,100% 100%,0 100%);animation:photoPackDown 1.05s .16s cubic-bezier(.15,.72,.2,1) forwards}.pack.ripping .tear-line{animation:tearGlow .35s forwards}@keyframes ripTrackOut{to{opacity:0;transform:translateX(45px)}}@keyframes photoTearTop{0%{transform:none}22%{transform:translateX(10px) rotate(3deg)}55%{transform:translate(70px,-35px) rotate(20deg)}100%{transform:translate(150px,-190px) rotate(52deg);opacity:0}}@keyframes photoPackDown{0%{transform:none}45%{transform:translateY(16px) rotate(-1deg)}100%{transform:translateY(180px) scale(.86) rotate(-4deg);opacity:0;filter:blur(4px)}}@keyframes tearGlow{50%{filter:drop-shadow(0 0 10px #fff);border-color:#fff}to{opacity:0}}.primary-button{background:linear-gradient(145deg,#ded4c5,#bfa887);box-shadow:0 14px 34px rgba(74,61,44,.32)}
+
+/* Mobile polish and smoother rip interaction */
+:root{--phone-pad:clamp(10px,3.8vw,16px)}
+body{overscroll-behavior-y:none;background:radial-gradient(circle at 50% -10%,#2a2620 0,#171612 34%,#0f0f0d 72%);text-rendering:optimizeLegibility}
+.app-shell{width:100%;max-width:480px;padding-left:var(--phone-pad);padding-right:var(--phone-pad)}
+.topbar{top:calc(env(safe-area-inset-top) + 6px);min-height:64px;padding:10px 12px}.topbar h1{font-size:clamp(1.25rem,6vw,1.55rem)}
+.pack-browser{padding-top:18px}.pack-tabs{margin-left:calc(var(--phone-pad) * -1);margin-right:calc(var(--phone-pad) * -1);padding-left:var(--phone-pad);padding-right:var(--phone-pad);gap:8px}.pack-tab{flex-basis:112px;height:68px;border-radius:16px}.pack-tab span{font-size:.66rem}
+.opening-stage{min-height:min(580px,72svh);padding:18px 0 12px}.pack-wrap{width:min(68vw,292px);max-height:52svh}.primary-button{width:min(84%,320px);min-height:54px;margin-top:8px}.instruction{max-width:280px;text-align:center;line-height:1.45}
+.pack,.pack-top,.pack>img,.pack-glass{will-change:transform,opacity,clip-path}.rip-tab{will-change:transform;transition:box-shadow .16s ease,background .16s ease}.pack.dragging .rip-tab{background:#fffaf0;box-shadow:0 7px 22px rgba(0,0,0,.5),0 0 0 3px rgba(255,255,255,.16)}.pack.dragging .rip-track{box-shadow:inset 0 1px 5px rgba(0,0,0,.4),0 0 18px rgba(215,185,142,.17)}
+.pack.release-snap .rip-tab{transition:transform .32s cubic-bezier(.22,1,.36,1)}
+.pack.ripping{animation:none}.pack.ripping .rip-track{animation:ripTrackOut .36s cubic-bezier(.22,1,.36,1) forwards}.pack.ripping .pack-top{animation:photoTearTopSmooth 1.05s cubic-bezier(.16,1,.3,1) forwards}.pack.ripping>img,.pack.ripping .pack-glass,.pack.ripping .pack-copy{animation:photoPackDownSmooth 1.05s .12s cubic-bezier(.22,1,.36,1) forwards}.pack.ripping .tear-line{animation:tearGlowSmooth .48s ease-out forwards}
+@keyframes photoTearTopSmooth{0%{transform:translate3d(0,0,0) rotate(0);opacity:1}18%{transform:translate3d(8px,-2px,0) rotate(2deg)}48%{transform:translate3d(48px,-32px,0) rotate(15deg)}75%{opacity:1}100%{transform:translate3d(142px,-185px,0) rotate(46deg);opacity:0}}
+@keyframes photoPackDownSmooth{0%{transform:translate3d(0,0,0) scale(1) rotate(0);opacity:1;filter:blur(0)}38%{transform:translate3d(0,12px,0) scale(.99) rotate(-.5deg)}100%{transform:translate3d(-10px,170px,0) scale(.88) rotate(-3deg);opacity:0;filter:blur(3px)}}
+@keyframes tearGlowSmooth{0%{opacity:1}40%{border-color:#fff;filter:drop-shadow(0 0 8px rgba(255,255,255,.9))}100%{opacity:0;filter:drop-shadow(0 0 2px transparent)}}
+.reveal-section,.collection-section{padding-top:22px}.reveal-deck{height:min(112vw,520px)}.collection-grid{gap:8px}.photo-card{border-radius:18px}.photo-copy{padding:10px 11px 13px}
+@media(max-width:380px){.opening-stage{min-height:490px}.pack-wrap{width:min(67vw,250px)}.pack-copy strong{font-size:1.65rem}.rip-track{height:36px}.rip-tab{height:28px;width:58px}.reveal-deck{height:440px}.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:481px){.app-shell{max-width:520px}.opening-stage{min-height:600px}}
+
+/* Pack swipe cues and full-screen photography viewer */
+.pack-wrap::before,.pack-wrap::after{position:absolute;z-index:12;top:50%;translate:0 -50%;width:30px;height:48px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.18);border-radius:16px;background:rgba(15,14,12,.28);color:rgba(255,255,255,.62);font-size:1.55rem;backdrop-filter:blur(10px);pointer-events:none;opacity:.76}.pack-wrap::before{content:'‹';left:-41px}.pack-wrap::after{content:'›';right:-41px}.pack.swiping{transition:none!important}.pack.swipe-settle{transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .24s ease}.pack.swipe-out-left{transform:translate3d(-120%,0,0) rotate(-12deg)!important;opacity:0}.pack.swipe-out-right{transform:translate3d(120%,0,0) rotate(12deg)!important;opacity:0}.pack.swipe-in-left{animation:swipeInLeft .38s cubic-bezier(.22,1,.36,1)}.pack.swipe-in-right{animation:swipeInRight .38s cubic-bezier(.22,1,.36,1)}@keyframes swipeInLeft{from{transform:translate3d(-95%,0,0) rotate(-10deg);opacity:0}to{transform:none;opacity:1}}@keyframes swipeInRight{from{transform:translate3d(95%,0,0) rotate(10deg);opacity:0}to{transform:none;opacity:1}}
+.photo-card{cursor:zoom-in}.photo-viewer{position:fixed;z-index:100;inset:0;background:#080806;color:#f7f3eb;display:grid;grid-template-columns:52px 1fr 52px;grid-template-rows:auto 1fr auto;padding:calc(env(safe-area-inset-top) + 10px) 10px calc(env(safe-area-inset-bottom) + 12px);touch-action:none;overscroll-behavior:contain}.photo-viewer.hidden{display:none}.viewer-backdrop{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(215,185,142,.12),transparent 42%),#080806}.viewer-header{position:relative;z-index:2;grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 2px 12px}.viewer-header p{margin:0;color:#b9b1a5;font-size:.62rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}.viewer-header h2{margin:3px 0 0;font-family:Georgia,serif;font-size:1.2rem;font-weight:500}.viewer-button{min-width:58px;min-height:42px;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(255,255,255,.09);color:#fff}.viewer-canvas{position:relative;z-index:1;grid-column:2;grid-row:2;min-width:0;min-height:0;display:grid;place-items:center;overflow:hidden}.viewer-canvas img{display:block;max-width:100%;max-height:100%;object-fit:contain;border-radius:4px;box-shadow:0 28px 80px rgba(0,0,0,.7);user-select:none;-webkit-user-drag:none;will-change:transform,opacity}.viewer-canvas.changing img{animation:viewerPhotoIn .28s cubic-bezier(.22,1,.36,1)}@keyframes viewerPhotoIn{from{opacity:.3;transform:scale(.965)}to{opacity:1;transform:scale(1)}}.viewer-nav{position:relative;z-index:3;align-self:center;width:44px;height:58px;border:1px solid rgba(255,255,255,.16);border-radius:17px;background:rgba(255,255,255,.07);color:#fff;font-size:2rem}.viewer-prev{grid-column:1;grid-row:2}.viewer-next{grid-column:3;grid-row:2}.viewer-counter{position:relative;z-index:2;grid-column:1/-1;padding-top:10px;text-align:center;color:#aaa49a;font-size:.72rem;font-variant-numeric:tabular-nums}.photo-viewer.dragging .viewer-canvas img{transition:none}.photo-viewer.viewer-open{animation:viewerOpen .25s ease-out}@keyframes viewerOpen{from{opacity:0}to{opacity:1}}body.viewer-active{overflow:hidden;touch-action:none}@media(max-width:370px){.pack-wrap::before{left:-34px}.pack-wrap::after{right:-34px}.photo-viewer{grid-template-columns:42px 1fr 42px;padding-left:5px;padding-right:5px}.viewer-nav{width:38px;height:52px}}
+
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+  <main class="app-shell">
+    <header class="topbar glass">
+      <div><p class="eyebrow">PHOTOGRAPHY COLLECTIONS</p><h1>Frame Packs</h1></div>
+      <button id="libraryButton" class="icon-button" type="button" aria-label="Open collection"><span id="ownedCount">0</span> ◈</button>
+    </header>
+
+    <section class="pack-browser" aria-labelledby="packBrowserTitle">
+      <div class="section-title"><div><p class="eyebrow">SELECT A COLLECTION</p><h2 id="packBrowserTitle">Photo collections</h2></div><span id="packCount" class="muted"></span></div>
+      <div id="packTabs" class="pack-tabs" role="tablist"></div>
+    </section>
+
+    <section id="openingStage" class="opening-stage" aria-live="polite">
+      <div id="flash" class="flash"></div>
+      <div id="particleLayer" class="particle-layer" aria-hidden="true"></div>
+      <div id="packWrap" class="pack-wrap">
+        <button id="pack" class="pack" type="button" aria-label="Swipe to rip open">
+          <span id="packTop" class="pack-top"></span>
+          <img id="packImage" alt="">
+          <span class="pack-glass"></span>
+          <span class="pack-copy"><small id="packLabel"></small><strong id="packName"></strong><em id="packMeta"></em></span>
+          <span class="tear-line"></span>
+          <span class="rip-track"><span class="rip-tab">RIP</span></span>
+        </button>
+      </div>
+      <button id="openButton" class="primary-button" type="button">Hold to open</button>
+      <p class="instruction">Swipe across the pack to change collections, or drag the RIP tab to open</p>
+    </section>
+
+    <section id="revealSection" class="reveal-section hidden">
+      <div class="section-title"><div><p class="eyebrow">PACK OPENED</p><h2>Your photos</h2></div><button id="anotherButton" class="small-button" type="button">Another pack</button></div>
+      <div id="revealDeck" class="reveal-deck"></div>
+    </section>
+
+    <section id="collectionSection" class="collection-section">
+      <div class="section-title"><div><p class="eyebrow">SAVED ON THIS PHONE</p><h2>Collection</h2></div><button id="resetButton" class="text-button" type="button">Clear</button></div>
+      <div id="collectionGrid" class="collection-grid"></div>
+    </section>
+  </main>
+
+  <div id="photoViewer" class="photo-viewer hidden" role="dialog" aria-modal="true" aria-label="Full screen photo viewer">
+    <div class="viewer-backdrop"></div>
+    <header class="viewer-header">
+      <div><p id="viewerSubtitle"></p><h2 id="viewerTitle"></h2></div>
+      <button id="viewerClose" class="viewer-button" type="button" aria-label="Close photo viewer">Close</button>
+    </header>
+    <button id="viewerPrev" class="viewer-nav viewer-prev" type="button" aria-label="Previous photo">‹</button>
+    <div id="viewerCanvas" class="viewer-canvas"><img id="viewerImage" alt=""></div>
+    <button id="viewerNext" class="viewer-nav viewer-next" type="button" aria-label="Next photo">›</button>
+    <div id="viewerCounter" class="viewer-counter"></div>
+  </div>
+
+  <template id="photoCardTemplate">
+    <article class="photo-card glass">
+      <div class="photo-frame"><img alt=""><span class="rarity"></span><span class="holo"></span></div>
+      <div class="photo-copy"><p class="item-subtitle"></p><h3 class="item-title"></h3></div>
+    </article>
+  </template>
+  <script>
+/* Add or remove one folder entry here. Each folder contains pack.js and an items folder. */
+window.PACK_FOLDERS = [
+  'neon-nights',
+  'summer-drive',
+  'chill-room'
+];
+
+window.PACK_DATA = window.PACK_DATA || {};
+window.PACK_DATA['neon-nights'] = {
+  name: 'Neon Nights', label: 'VOL. 01', accent: '#a8ff2d', cover: 'packs/neon-nights/cover.jpg', cardsPerPack: 4,
+  items: [
+    {id:'neon-01', title:'Electric Bloom', subtitle:'Night portrait', rarity:'COMMON', photo:'packs/neon-nights/items/01.jpg'},
+    {id:'neon-02', title:'City Pulse', subtitle:'Street lights', rarity:'COMMON', photo:'packs/neon-nights/items/02.jpg'},
+    {id:'neon-03', title:'Pink Frequency', subtitle:'Studio color', rarity:'RARE', photo:'packs/neon-nights/items/03.jpg'},
+    {id:'neon-04', title:'After Midnight', subtitle:'Limited photo', rarity:'LEGENDARY', photo:'packs/neon-nights/items/04.jpg'}
+  ]
+};
+
+window.PACK_DATA = window.PACK_DATA || {};
+window.PACK_DATA['summer-drive'] = {
+  name: 'Summer Drive', label: 'VOL. 02', accent: '#ffce43', cover: 'packs/summer-drive/cover.jpg', cardsPerPack: 4,
+  items: [
+    {id:'summer-01', title:'Open Road', subtitle:'Golden highway', rarity:'COMMON', photo:'packs/summer-drive/items/01.jpg'},
+    {id:'summer-02', title:'Heat Haze', subtitle:'Desert light', rarity:'COMMON', photo:'packs/summer-drive/items/02.jpg'},
+    {id:'summer-03', title:'Coastline', subtitle:'Ocean frame', rarity:'RARE', photo:'packs/summer-drive/items/03.jpg'},
+    {id:'summer-04', title:'Last Sunset', subtitle:'Limited photo', rarity:'LEGENDARY', photo:'packs/summer-drive/items/04.jpg'}
+  ]
+};
+
+window.PACK_DATA = window.PACK_DATA || {};
+window.PACK_DATA['chill-room'] = {
+  name: 'Chill Room', label: 'VOL. 03', accent: '#74d7ff', cover: 'packs/chill-room/cover.jpg', cardsPerPack: 4,
+  items: [
+    {id:'chill-01', title:'Blue Hour', subtitle:'Window light', rarity:'COMMON', photo:'packs/chill-room/items/01.jpg'},
+    {id:'chill-02', title:'Soft Focus', subtitle:'Quiet portrait', rarity:'COMMON', photo:'packs/chill-room/items/02.jpg'},
+    {id:'chill-03', title:'Rain Glass', subtitle:'Reflection study', rarity:'RARE', photo:'packs/chill-room/items/03.jpg'},
+    {id:'chill-04', title:'Dream State', subtitle:'Limited photo', rarity:'LEGENDARY', photo:'packs/chill-room/items/04.jpg'}
+  ]
+};
+
+const folders = window.PACK_FOLDERS || [];
+window.PACK_DATA = window.PACK_DATA || {};
+const loadedScripts = new Map();
+const $ = selector => document.querySelector(selector);
+const tabs = $('#packTabs'), pack = $('#pack'), packImage = $('#packImage'), packName = $('#packName'), packLabel = $('#packLabel'), packMeta = $('#packMeta');
+const openButton = $('#openButton'), packWrap = $('#packWrap'), revealSection = $('#revealSection'), revealDeck = $('#revealDeck'), collectionGrid = $('#collectionGrid');
+const collection = new Set(JSON.parse(localStorage.getItem('glassdropCollection') || '[]'));
+let activeFolder = folders[0], opening = false, rippingGesture = false, ripStartX = 0, ripDistance = 0, ripTarget = 0, ripVisual = 0, ripFrame = 0, packSwipe = false, swipeStartX = 0, swipeStartY = 0, swipeX = 0, viewerItems = [], viewerIndex = 0, viewerDragX = 0, viewerStartX = 0;
+const haptic = pattern => { try { if(navigator.vibrate) navigator.vibrate(pattern); } catch(_) {} };
+
+function loadPack(folder){
+  if(window.PACK_DATA[folder]) return Promise.resolve(window.PACK_DATA[folder]);
+  if(loadedScripts.has(folder)) return loadedScripts.get(folder);
+  const promise = new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=`packs/${folder}/pack.js`;script.onload=()=>resolve(window.PACK_DATA[folder]);script.onerror=reject;document.head.appendChild(script)});
+  loadedScripts.set(folder,promise);return promise;
+}
+function imageFallback(img){img.onerror=()=>{img.onerror=null;img.src='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="700" height="900"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#6c32ff"/><stop offset=".5" stop-color="#ff3cb7"/><stop offset="1" stop-color="#58d8ff"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/><circle cx="180" cy="250" r="150" fill="rgba(255,255,255,.18)"/><circle cx="560" cy="680" r="230" fill="rgba(0,0,0,.2)"/></svg>`)}}
+async function renderTabs(){
+  tabs.innerHTML=''; $('#packCount').textContent=`${folders.length} folder${folders.length===1?'':'s'}`;
+  for(const folder of folders){const data=await loadPack(folder);const button=document.createElement('button');button.className='pack-tab';button.type='button';button.role='tab';button.dataset.folder=folder;button.setAttribute('aria-selected',folder===activeFolder);const img=document.createElement('img');imageFallback(img);img.src=data.cover;img.alt='';const span=document.createElement('span');span.textContent=data.name;button.append(img,span);button.addEventListener('click',()=>selectFolder(folder));tabs.appendChild(button)}
+}
+async function selectFolder(folder){activeFolder=folder;const data=await loadPack(folder);document.documentElement.style.setProperty('--accent',data.accent||'#a8ff2d');packImage.src=data.cover;imageFallback(packImage);packImage.alt=`${data.name} pack`;packName.textContent=data.name;packLabel.textContent=data.label||'PHOTO DROP';packMeta.textContent=`${data.cardsPerPack||4} photos inside`;tabs.querySelectorAll('.pack-tab').forEach(tab=>tab.setAttribute('aria-selected',tab.dataset.folder===folder));resetPack(false)}
+function startRip(event){
+  if(opening)return;
+  event.preventDefault();
+  const rect=pack.getBoundingClientRect();
+  const localY=event.clientY-rect.top;
+  const onRipZone=localY>=rect.height*.10&&localY<=rect.height*.25;
+  pack.setPointerCapture?.(event.pointerId);
+  if(!onRipZone){packSwipe=true;swipeStartX=event.clientX;swipeStartY=event.clientY;swipeX=0;pack.classList.add('swiping');return}
+  rippingGesture=true;ripStartX=event.clientX;ripDistance=0;ripTarget=0;
+  pack.classList.remove('release-snap');pack.classList.add('rip-ready','dragging');
+  haptic(12);animateRipTab();
+}
+function moveRip(event){
+  if(opening)return;
+  if(packSwipe){event.preventDefault();const dx=event.clientX-swipeStartX,dy=event.clientY-swipeStartY;if(Math.abs(dy)>Math.abs(dx)*1.25&&Math.abs(dy)>14){endPackSwipe();return}swipeX=Math.max(-120,Math.min(120,dx));pack.style.transform=`translate3d(${swipeX}px,0,0) rotate(${swipeX*.035}deg)`;pack.style.opacity=String(1-Math.min(.28,Math.abs(swipeX)/480));return}
+  if(!rippingGesture)return;
+  event.preventDefault();
+  const track=Math.max(110,pack.clientWidth-86),previous=ripDistance;
+  ripDistance=Math.max(0,Math.min(track,event.clientX-ripStartX));ripTarget=ripDistance;
+  const progress=ripDistance/track,previousProgress=previous/track;
+  if(previousProgress<.35&&progress>=.35)haptic(10);
+  if(previousProgress<.68&&progress>=.68)haptic(16);
+  pack.style.setProperty('--tear-progress',progress);
+  if(progress>=.88){rippingGesture=false;pack.classList.remove('rip-ready','dragging');cancelAnimationFrame(ripFrame);ripVisual=track;updateRip(track);haptic([22,28,55]);openPack()}
+}
+function animateRipTab(){
+  cancelAnimationFrame(ripFrame);
+  const step=()=>{
+    ripVisual+=(ripTarget-ripVisual)*.24;
+    if(Math.abs(ripTarget-ripVisual)<.15)ripVisual=ripTarget;
+    updateRip(ripVisual);
+    if(rippingGesture||Math.abs(ripTarget-ripVisual)>.15)ripFrame=requestAnimationFrame(step);
+  };
+  ripFrame=requestAnimationFrame(step);
+}
+function endRip(){
+  if(packSwipe){endPackSwipe();return}
+  if(!rippingGesture)return;
+  rippingGesture=false;pack.classList.remove('rip-ready','dragging');pack.classList.add('release-snap');ripTarget=0;animateRipTab();haptic(8);setTimeout(()=>pack.classList.remove('release-snap'),340);
+}
+async function endPackSwipe(){
+  if(!packSwipe)return;packSwipe=false;pack.classList.remove('swiping');
+  const threshold=Math.min(78,pack.clientWidth*.25);
+  if(Math.abs(swipeX)<threshold){pack.classList.add('swipe-settle');pack.style.transform='';pack.style.opacity='';setTimeout(()=>pack.classList.remove('swipe-settle'),360);swipeX=0;return}
+  const direction=swipeX<0?1:-1;pack.classList.add('swipe-settle',direction>0?'swipe-out-left':'swipe-out-right');haptic(14);
+  await new Promise(resolve=>setTimeout(resolve,220));
+  const index=folders.indexOf(activeFolder);const next=(index+direction+folders.length)%folders.length;
+  await selectFolder(folders[next]);
+  pack.classList.remove('swipe-out-left','swipe-out-right','swipe-settle');pack.style.transform='';pack.style.opacity='';
+  pack.classList.add(direction>0?'swipe-in-right':'swipe-in-left');setTimeout(()=>pack.classList.remove('swipe-in-left','swipe-in-right'),420);swipeX=0;
+}
+function updateRip(distance){pack.style.setProperty('--rip-x',`${distance}px`)}
+async function openPack(){if(opening)return;opening=true;rippingGesture=false;cancelAnimationFrame(ripFrame);pack.classList.remove('rip-ready','dragging','release-snap');pack.classList.add('ripping');openButton.disabled=true;haptic([35,28,75]);setTimeout(()=>{$('#flash').classList.add('active');makeParticles(28)},460);setTimeout(async()=>{const data=await loadPack(activeFolder);const pull=makePull(data);revealDeck.innerHTML='';pull.forEach((item,index)=>{revealDeck.appendChild(createCard(item,index,true));collection.add(`${activeFolder}:${item.id}`)});saveCollection();renderCollection();revealSection.classList.remove('hidden');revealSection.scrollIntoView({behavior:'smooth',block:'start'});$('#flash').classList.remove('active')},850)}
+function makePull(data){const items=[...data.items],count=Math.min(data.cardsPerPack||4,items.length);const pull=[];while(pull.length<count){let pool=Math.random()<.12?items.filter(i=>i.rarity==='LEGENDARY'):Math.random()<.38?items.filter(i=>i.rarity==='RARE'):items;if(!pool.length)pool=items;const item=pool[Math.floor(Math.random()*pool.length)];if(!pull.includes(item))pull.push(item)}return pull}
+function makeParticles(count){const layer=$('#particleLayer');layer.innerHTML='';for(let i=0;i<count;i++){const p=document.createElement('i');p.className='particle';const angle=Math.random()*Math.PI*2,distance=80+Math.random()*180;p.style.setProperty('--x',`${Math.cos(angle)*distance}px`);p.style.setProperty('--y',`${Math.sin(angle)*distance}px`);p.style.animationDelay=`${Math.random()*.12}s`;layer.appendChild(p)}}
+function createCard(item,index=0,dealt=false){const node=$('#photoCardTemplate').content.firstElementChild.cloneNode(true);if(item.rarity==='LEGENDARY')node.classList.add('legendary');const img=node.querySelector('img');imageFallback(img);img.src=item.photo;img.alt=item.title;node.querySelector('.rarity').textContent=item.rarity||'PHOTO';node.querySelector('.item-subtitle').textContent=item.subtitle||'';node.querySelector('.item-title').textContent=item.title;node.addEventListener('click',()=>openViewer(item));if(dealt){const positions=[[-18,-35,-6],[18,-18,5],[-10,4,-3],[12,24,4]];const pos=positions[index%positions.length];node.style.setProperty('--spread',`${pos[0]}px`);node.style.setProperty('--rise',`${pos[1]}px`);node.style.setProperty('--angle',`${pos[2]}deg`);node.style.setProperty('--delay',`${index*120}ms`)}return node}
+async function renderCollection(){collectionGrid.innerHTML='';$('#ownedCount').textContent=collection.size;if(!collection.size){collectionGrid.innerHTML='<div class="empty">Open a pack and your photo cards will stay here.</div>';return}for(const key of collection){const [folder,id]=key.split(':');if(!folders.includes(folder))continue;const data=await loadPack(folder),item=data.items.find(entry=>entry.id===id);if(item)collectionGrid.appendChild(createCard(item))}}
+function currentViewerSource(){return viewerItems[viewerIndex]}
+function openViewer(item){
+  viewerItems=[];
+  for(const key of collection){const [folder,id]=key.split(':');const data=window.PACK_DATA[folder];const found=data?.items.find(entry=>entry.id===id);if(found)viewerItems.push(found)}
+  if(!viewerItems.some(entry=>entry.id===item.id))viewerItems.unshift(item);
+  viewerIndex=Math.max(0,viewerItems.findIndex(entry=>entry.id===item.id));
+  renderViewer();$('#photoViewer').classList.remove('hidden');$('#photoViewer').classList.add('viewer-open');document.body.classList.add('viewer-active');haptic(10);
+}
+function closeViewer(){$('#photoViewer').classList.add('hidden');$('#photoViewer').classList.remove('viewer-open','dragging');document.body.classList.remove('viewer-active');$('#viewerImage').style.transform='';}
+function renderViewer(){const item=currentViewerSource();if(!item)return;const img=$('#viewerImage');imageFallback(img);img.src=item.photo;img.alt=item.title;$('#viewerTitle').textContent=item.title;$('#viewerSubtitle').textContent=item.subtitle||'Photography';$('#viewerCounter').textContent=`${viewerIndex+1} / ${viewerItems.length}`;const canvas=$('#viewerCanvas');canvas.classList.remove('changing');void canvas.offsetWidth;canvas.classList.add('changing')}
+function stepViewer(direction){if(viewerItems.length<2)return;viewerIndex=(viewerIndex+direction+viewerItems.length)%viewerItems.length;renderViewer();haptic(8)}
+function startViewerSwipe(event){viewerStartX=event.clientX;viewerDragX=0;$('#photoViewer').classList.add('dragging')}
+function moveViewerSwipe(event){if(!$('#photoViewer').classList.contains('dragging'))return;viewerDragX=event.clientX-viewerStartX;$('#viewerImage').style.transform=`translate3d(${viewerDragX*.45}px,0,0) scale(${1-Math.min(.04,Math.abs(viewerDragX)/2400)})`}
+function endViewerSwipe(){if(!$('#photoViewer').classList.contains('dragging'))return;$('#photoViewer').classList.remove('dragging');$('#viewerImage').style.transform='';if(Math.abs(viewerDragX)>55)stepViewer(viewerDragX<0?1:-1);viewerDragX=0}
+function saveCollection(){localStorage.setItem('glassdropCollection',JSON.stringify([...collection]))}
+function resetPack(scroll=true){opening=false;rippingGesture=false;ripDistance=0;ripTarget=0;ripVisual=0;cancelAnimationFrame(ripFrame);updateRip(0);pack.classList.remove('ripping','rip-ready','dragging','release-snap');void pack.offsetWidth;pack.style.opacity='';openButton.disabled=false;revealSection.classList.add('hidden');if(scroll)$('#openingStage').scrollIntoView({behavior:'smooth',block:'center'})}
+pack.addEventListener('pointerdown',startRip);pack.addEventListener('pointermove',moveRip);pack.addEventListener('pointerup',endRip);pack.addEventListener('pointercancel',endRip);openButton.addEventListener('click',()=>{if(!opening){pack.classList.add('rip-ready');setTimeout(()=>pack.classList.remove('rip-ready'),600)}});
+$('#viewerClose').addEventListener('click',closeViewer);$('#viewerPrev').addEventListener('click',()=>stepViewer(-1));$('#viewerNext').addEventListener('click',()=>stepViewer(1));$('#viewerCanvas').addEventListener('pointerdown',startViewerSwipe);$('#viewerCanvas').addEventListener('pointermove',moveViewerSwipe);$('#viewerCanvas').addEventListener('pointerup',endViewerSwipe);$('#viewerCanvas').addEventListener('pointercancel',endViewerSwipe);document.addEventListener('keydown',event=>{if($('#photoViewer').classList.contains('hidden'))return;if(event.key==='Escape')closeViewer();if(event.key==='ArrowLeft')stepViewer(-1);if(event.key==='ArrowRight')stepViewer(1)});
+$('#anotherButton').addEventListener('click',()=>resetPack(true));$('#libraryButton').addEventListener('click',()=>$('#collectionSection').scrollIntoView({behavior:'smooth'}));$('#resetButton').addEventListener('click',()=>{collection.clear();saveCollection();renderCollection()});
+(async()=>{await Promise.all(folders.map(loadPack));await renderTabs();if(activeFolder)await selectFolder(activeFolder);await renderCollection()})();
+
+  </script>
+</body>
+</html>

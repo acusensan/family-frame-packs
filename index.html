@@ -32,7 +32,27 @@ body{overscroll-behavior-y:none;background:radial-gradient(circle at 50% -10%,#2
 .pack-wrap::before,.pack-wrap::after{position:absolute;z-index:12;top:50%;translate:0 -50%;width:30px;height:48px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.18);border-radius:16px;background:rgba(15,14,12,.28);color:rgba(255,255,255,.62);font-size:1.55rem;backdrop-filter:blur(10px);pointer-events:none;opacity:.76}.pack-wrap::before{content:'‹';left:-41px}.pack-wrap::after{content:'›';right:-41px}.pack.swiping{transition:none!important}.pack.swipe-settle{transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .24s ease}.pack.swipe-out-left{transform:translate3d(-120%,0,0) rotate(-12deg)!important;opacity:0}.pack.swipe-out-right{transform:translate3d(120%,0,0) rotate(12deg)!important;opacity:0}.pack.swipe-in-left{animation:swipeInLeft .38s cubic-bezier(.22,1,.36,1)}.pack.swipe-in-right{animation:swipeInRight .38s cubic-bezier(.22,1,.36,1)}@keyframes swipeInLeft{from{transform:translate3d(-95%,0,0) rotate(-10deg);opacity:0}to{transform:none;opacity:1}}@keyframes swipeInRight{from{transform:translate3d(95%,0,0) rotate(10deg);opacity:0}to{transform:none;opacity:1}}
 .photo-card{cursor:zoom-in}.photo-viewer{position:fixed;z-index:100;inset:0;background:#080806;color:#f7f3eb;display:grid;grid-template-columns:52px 1fr 52px;grid-template-rows:auto 1fr auto;padding:calc(env(safe-area-inset-top) + 10px) 10px calc(env(safe-area-inset-bottom) + 12px);touch-action:none;overscroll-behavior:contain}.photo-viewer.hidden{display:none}.viewer-backdrop{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(215,185,142,.12),transparent 42%),#080806}.viewer-header{position:relative;z-index:2;grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 2px 12px}.viewer-header p{margin:0;color:#b9b1a5;font-size:.62rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}.viewer-header h2{margin:3px 0 0;font-family:Georgia,serif;font-size:1.2rem;font-weight:500}.viewer-button{min-width:58px;min-height:42px;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(255,255,255,.09);color:#fff}.viewer-canvas{position:relative;z-index:1;grid-column:2;grid-row:2;min-width:0;min-height:0;display:grid;place-items:center;overflow:hidden}.viewer-canvas img{display:block;max-width:100%;max-height:100%;object-fit:contain;border-radius:4px;box-shadow:0 28px 80px rgba(0,0,0,.7);user-select:none;-webkit-user-drag:none;will-change:transform,opacity}.viewer-canvas.changing img{animation:viewerPhotoIn .28s cubic-bezier(.22,1,.36,1)}@keyframes viewerPhotoIn{from{opacity:.3;transform:scale(.965)}to{opacity:1;transform:scale(1)}}.viewer-nav{position:relative;z-index:3;align-self:center;width:44px;height:58px;border:1px solid rgba(255,255,255,.16);border-radius:17px;background:rgba(255,255,255,.07);color:#fff;font-size:2rem}.viewer-prev{grid-column:1;grid-row:2}.viewer-next{grid-column:3;grid-row:2}.viewer-counter{position:relative;z-index:2;grid-column:1/-1;padding-top:10px;text-align:center;color:#aaa49a;font-size:.72rem;font-variant-numeric:tabular-nums}.photo-viewer.dragging .viewer-canvas img{transition:none}.photo-viewer.viewer-open{animation:viewerOpen .25s ease-out}@keyframes viewerOpen{from{opacity:0}to{opacity:1}}body.viewer-active{overflow:hidden;touch-action:none}@media(max-width:370px){.pack-wrap::before{left:-34px}.pack-wrap::after{right:-34px}.photo-viewer{grid-template-columns:42px 1fr 42px;padding-left:5px;padding-right:5px}.viewer-nav{width:38px;height:52px}}
 
-  </style>
+  
+/* Performance refactor for lower-powered phones */
+@media (max-width:600px){
+  .glass,.topbar,.photo-card,.pack-glass,.rip-track,.rarity{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .glass{background:rgba(31,30,27,.94)}
+  .topbar{background:rgba(24,23,20,.96)}
+  .ambient i{filter:blur(38px);opacity:.08}
+  .pack-wrap{filter:drop-shadow(0 20px 20px rgba(0,0,0,.34))}
+  .photo-card{box-shadow:0 10px 24px rgba(0,0,0,.28)}
+  .legendary .holo{animation:none;opacity:.24;background:linear-gradient(125deg,transparent 25%,rgba(255,255,255,.38),transparent 72%)}
+}
+.photo-card{contain:layout paint style;touch-action:pan-y;will-change:transform,opacity}
+.collection-grid{content-visibility:auto;contain-intrinsic-size:700px}
+.photo-frame img,.pack>img{image-rendering:auto;transform:translateZ(0)}
+.card-swiping{transition:none!important;z-index:20!important}
+.card-snap{transition:transform .26s cubic-bezier(.22,1,.36,1),opacity .2s ease!important}
+.card-dismiss-left{transform:translate3d(-125%,0,0) rotate(-12deg)!important;opacity:0!important}
+.card-dismiss-right{transform:translate3d(125%,0,0) rotate(12deg)!important;opacity:0!important}
+.swipe-hint{position:absolute;z-index:8;left:50%;bottom:8px;translate:-50%;padding:5px 9px;border-radius:999px;background:rgba(8,8,7,.66);color:#eee8df;font-size:.55rem;font-weight:800;letter-spacing:.08em;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.particle-layer{display:none!important}.photo-card,.pack,.pack-top,.pack>img,.pack-glass{transition:none!important}}
+</style>
 </head>
 <body>
   <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -208,11 +228,33 @@ async function endPackSwipe(){
   pack.classList.add(direction>0?'swipe-in-right':'swipe-in-left');setTimeout(()=>pack.classList.remove('swipe-in-left','swipe-in-right'),420);swipeX=0;
 }
 function updateRip(distance){pack.style.setProperty('--rip-x',`${distance}px`)}
-async function openPack(){if(opening)return;opening=true;rippingGesture=false;cancelAnimationFrame(ripFrame);pack.classList.remove('rip-ready','dragging','release-snap');pack.classList.add('ripping');openButton.disabled=true;haptic([35,28,75]);setTimeout(()=>{$('#flash').classList.add('active');makeParticles(28)},460);setTimeout(async()=>{const data=await loadPack(activeFolder);const pull=makePull(data);revealDeck.innerHTML='';pull.forEach((item,index)=>{revealDeck.appendChild(createCard(item,index,true));collection.add(`${activeFolder}:${item.id}`)});saveCollection();renderCollection();revealSection.classList.remove('hidden');revealSection.scrollIntoView({behavior:'smooth',block:'start'});$('#flash').classList.remove('active')},850)}
+async function openPack(){if(opening)return;opening=true;rippingGesture=false;cancelAnimationFrame(ripFrame);pack.classList.remove('rip-ready','dragging','release-snap');pack.classList.add('ripping');openButton.disabled=true;haptic([28,22,52]);setTimeout(()=>{$('#flash').classList.add('active');makeParticles(12)},390);setTimeout(async()=>{const data=await loadPack(activeFolder);const pull=makePull(data),fragment=document.createDocumentFragment();revealDeck.innerHTML='';pull.forEach((item,index)=>{fragment.appendChild(createCard(item,index,true));collection.add(`${activeFolder}:${item.id}`)});revealDeck.appendChild(fragment);saveCollection();renderCollection();revealSection.classList.remove('hidden');revealSection.scrollIntoView({behavior:'smooth',block:'start'});$('#flash').classList.remove('active')},700)}
 function makePull(data){const items=[...data.items],count=Math.min(data.cardsPerPack||4,items.length);const pull=[];while(pull.length<count){let pool=Math.random()<.12?items.filter(i=>i.rarity==='LEGENDARY'):Math.random()<.38?items.filter(i=>i.rarity==='RARE'):items;if(!pool.length)pool=items;const item=pool[Math.floor(Math.random()*pool.length)];if(!pull.includes(item))pull.push(item)}return pull}
 function makeParticles(count){const layer=$('#particleLayer');layer.innerHTML='';for(let i=0;i<count;i++){const p=document.createElement('i');p.className='particle';const angle=Math.random()*Math.PI*2,distance=80+Math.random()*180;p.style.setProperty('--x',`${Math.cos(angle)*distance}px`);p.style.setProperty('--y',`${Math.sin(angle)*distance}px`);p.style.animationDelay=`${Math.random()*.12}s`;layer.appendChild(p)}}
-function createCard(item,index=0,dealt=false){const node=$('#photoCardTemplate').content.firstElementChild.cloneNode(true);if(item.rarity==='LEGENDARY')node.classList.add('legendary');const img=node.querySelector('img');imageFallback(img);img.src=item.photo;img.alt=item.title;node.querySelector('.rarity').textContent=item.rarity||'PHOTO';node.querySelector('.item-subtitle').textContent=item.subtitle||'';node.querySelector('.item-title').textContent=item.title;node.addEventListener('click',()=>openViewer(item));if(dealt){const positions=[[-18,-35,-6],[18,-18,5],[-10,4,-3],[12,24,4]];const pos=positions[index%positions.length];node.style.setProperty('--spread',`${pos[0]}px`);node.style.setProperty('--rise',`${pos[1]}px`);node.style.setProperty('--angle',`${pos[2]}deg`);node.style.setProperty('--delay',`${index*120}ms`)}return node}
-async function renderCollection(){collectionGrid.innerHTML='';$('#ownedCount').textContent=collection.size;if(!collection.size){collectionGrid.innerHTML='<div class="empty">Open a pack and your photo cards will stay here.</div>';return}for(const key of collection){const [folder,id]=key.split(':');if(!folders.includes(folder))continue;const data=await loadPack(folder),item=data.items.find(entry=>entry.id===id);if(item)collectionGrid.appendChild(createCard(item))}}
+function enableCardSwipe(node,item,dealt){
+  let active=false,startX=0,startY=0,dx=0,moved=false;
+  const down=event=>{if(event.button!==undefined&&event.button!==0)return;active=true;moved=false;dx=0;startX=event.clientX;startY=event.clientY;node.setPointerCapture?.(event.pointerId);node.classList.add('card-swiping')};
+  const move=event=>{if(!active)return;const x=event.clientX-startX,y=event.clientY-startY;if(Math.abs(y)>Math.abs(x)&&Math.abs(y)>12){active=false;node.classList.remove('card-swiping');node.style.transform='';return}dx=Math.max(-140,Math.min(140,x));if(Math.abs(dx)>8)moved=true;node.style.transform=`translate3d(${dx}px,0,0) rotate(${dx*.045}deg)`;node.style.opacity=String(1-Math.min(.32,Math.abs(dx)/420))};
+  const up=()=>{if(!active)return;active=false;node.classList.remove('card-swiping');if(Math.abs(dx)<55){node.classList.add('card-snap');node.style.transform='';node.style.opacity='';setTimeout(()=>node.classList.remove('card-snap'),280);return}const direction=dx<0?1:-1;haptic(9);node.classList.add('card-snap',direction>0?'card-dismiss-left':'card-dismiss-right');setTimeout(()=>{if(dealt&&node.parentNode){node.parentNode.prepend(node);node.classList.remove('card-dismiss-left','card-dismiss-right','card-snap');node.style.transform='';node.style.opacity=''}else{openViewer(item);if(viewerItems.length>1)stepViewer(direction)}},210)};
+  node.addEventListener('pointerdown',down,{passive:true});node.addEventListener('pointermove',move,{passive:true});node.addEventListener('pointerup',up,{passive:true});node.addEventListener('pointercancel',up,{passive:true});
+  node.addEventListener('click',event=>{if(moved){event.preventDefault();event.stopPropagation();moved=false;return}openViewer(item)});
+}
+function createCard(item,index=0,dealt=false){
+  const node=$('#photoCardTemplate').content.firstElementChild.cloneNode(true);
+  if(item.rarity==='LEGENDARY')node.classList.add('legendary');
+  const img=node.querySelector('img');imageFallback(img);img.src=item.photo;img.alt=item.title;img.loading=dealt?'eager':'lazy';img.decoding='async';
+  node.querySelector('.rarity').textContent=item.rarity||'PHOTO';node.querySelector('.item-subtitle').textContent=item.subtitle||'';node.querySelector('.item-title').textContent=item.title;
+  if(dealt){const positions=[[-18,-35,-6],[18,-18,5],[-10,4,-3],[12,24,4]],pos=positions[index%positions.length];node.style.setProperty('--spread',`${pos[0]}px`);node.style.setProperty('--rise',`${pos[1]}px`);node.style.setProperty('--angle',`${pos[2]}deg`);node.style.setProperty('--delay',`${index*70}ms`);if(index===3){const hint=document.createElement('span');hint.className='swipe-hint';hint.textContent='SWIPE CARD';node.querySelector('.photo-frame').appendChild(hint)}}
+  enableCardSwipe(node,item,dealt);return node
+}
+async function renderCollection(){
+  collectionGrid.innerHTML='';$('#ownedCount').textContent=collection.size;
+  if(!collection.size){collectionGrid.innerHTML='<div class="empty">Open a pack and your photo cards will stay here.</div>';return}
+  const fragment=document.createDocumentFragment();
+  for(const key of collection){const [folder,id]=key.split(':');if(!folders.includes(folder))continue;const data=await loadPack(folder),item=data.items.find(entry=>entry.id===id);if(item)fragment.appendChild(createCard(item))}
+  collectionGrid.appendChild(fragment)
+}
+
 function currentViewerSource(){return viewerItems[viewerIndex]}
 function openViewer(item){
   viewerItems=[];

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#090b12">
   <title>Frame Packs</title>
   <style>
@@ -52,6 +52,35 @@ body{overscroll-behavior-y:none;background:radial-gradient(circle at 50% -10%,#2
 .card-dismiss-right{transform:translate3d(125%,0,0) rotate(12deg)!important;opacity:0!important}
 .swipe-hint{position:absolute;z-index:8;left:50%;bottom:8px;translate:-50%;padding:5px 9px;border-radius:999px;background:rgba(8,8,7,.66);color:#eee8df;font-size:.55rem;font-weight:800;letter-spacing:.08em;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.particle-layer{display:none!important}.photo-card,.pack,.pack-top,.pack>img,.pack-glass{transition:none!important}}
+
+/* Mobile UI stabilization and one-card reveal carousel */
+html,body{width:100%;max-width:100%;overflow-x:hidden;touch-action:pan-y}body{-webkit-text-size-adjust:100%;text-size-adjust:100%}img{max-width:100%}
+.opening-stage,.reveal-section,.collection-section{width:100%;overflow:hidden}
+.reveal-carousel-shell{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:6px;margin-top:16px}
+.reveal-deck{position:relative;width:100%;height:auto;min-height:0;margin:0;overflow:hidden;border-radius:22px;touch-action:pan-y;contain:layout paint style}
+.reveal-deck .photo-card{position:relative;left:auto;top:auto;width:100%;max-width:330px;margin:0 auto;translate:none;opacity:1;transform:none;animation:none;display:none}
+.reveal-deck .photo-card.carousel-active{display:block;animation:carouselCardIn .28s cubic-bezier(.22,1,.36,1) both}
+.reveal-deck .photo-card.carousel-dragging{animation:none!important;transition:none!important}
+@keyframes carouselCardIn{from{opacity:.35;transform:translate3d(var(--enter-x,20px),0,0) scale(.985)}to{opacity:1;transform:none}}
+.carousel-nav{width:40px;height:58px;border:1px solid rgba(255,255,255,.16);border-radius:16px;background:rgba(35,33,29,.92);color:#f5f1e8;font-size:1.75rem;line-height:1;box-shadow:0 8px 18px rgba(0,0,0,.2);touch-action:manipulation}.carousel-nav:disabled{opacity:.32}.reveal-counter{text-align:center;padding-top:10px;color:var(--muted);font-size:.72rem;font-variant-numeric:tabular-nums}.reveal-deck .swipe-hint{bottom:10px}
+.photo-viewer{width:100%;height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}.viewer-canvas{width:100%;height:100%;overflow:hidden;touch-action:pan-y}.viewer-canvas img{width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 150px);object-fit:contain;object-position:center;transform-origin:center;touch-action:none}.viewer-header,.viewer-nav,.viewer-counter{touch-action:manipulation}.viewer-button{position:relative;z-index:10;cursor:pointer}
+@media(max-width:390px){.reveal-carousel-shell{grid-template-columns:36px minmax(0,1fr) 36px;gap:4px}.carousel-nav{width:34px;height:52px}.reveal-deck .photo-card{max-width:min(76vw,290px)}}
+@media(max-height:700px){.viewer-canvas img{max-height:calc(100dvh - 130px)}.viewer-header{padding-bottom:6px}.viewer-counter{padding-top:5px}}
+
+/* Cheerful game-reward styling, inspired by tactile treasure reveals */
+:root{--reward-green:#58cc02;--reward-green-dark:#3f9700;--reward-yellow:#ffc800;--reward-yellow-dark:#d79b00;--reward-blue:#1cb0f6;--reward-cream:#fff8df}
+.primary-button{border:0;border-bottom:5px solid var(--reward-green-dark);background:linear-gradient(#70e51e,var(--reward-green));color:#173300;text-shadow:0 1px rgba(255,255,255,.5);box-shadow:0 7px 0 rgba(0,0,0,.17),0 12px 24px rgba(67,154,0,.22);transition:transform .12s ease,border-bottom-width .12s ease,box-shadow .12s ease}.primary-button:active{transform:translateY(4px);border-bottom-width:1px;box-shadow:0 3px 0 rgba(0,0,0,.16),0 7px 15px rgba(67,154,0,.18)}
+.pack-wrap{filter:drop-shadow(0 13px 0 rgba(0,0,0,.18)) drop-shadow(0 28px 28px rgba(0,0,0,.34))}.pack{transform-origin:50% 80%}.pack.dragging{filter:saturate(1.08)}.rip-track{background:rgba(255,248,223,.88);border:2px solid rgba(255,255,255,.8);box-shadow:inset 0 -3px rgba(86,62,20,.18),0 5px 0 rgba(0,0,0,.16)}.rip-tab{background:linear-gradient(#ffdc54,var(--reward-yellow));color:#5d4300;border:2px solid #fff3ad;box-shadow:inset 0 -3px var(--reward-yellow-dark),0 4px 0 rgba(0,0,0,.2);font-weight:1000}.pack.dragging .rip-tab{background:linear-gradient(#ffe97d,#ffd52c);box-shadow:inset 0 -2px var(--reward-yellow-dark),0 5px 0 rgba(0,0,0,.2),0 0 0 5px rgba(255,200,0,.2)}
+.pack.rip-ready{animation:rewardAnticipation .12s infinite alternate}@keyframes rewardAnticipation{from{transform:rotate(-.45deg) scale(1.005)}to{transform:rotate(.45deg) scale(1.018)}}
+.pack.ripping .pack-top{animation:rewardLidPop .72s cubic-bezier(.15,1.35,.35,1) forwards}.pack.ripping>img,.pack.ripping .pack-glass,.pack.ripping .pack-copy{animation:rewardPackDrop .72s .08s cubic-bezier(.2,.8,.25,1) forwards}@keyframes rewardLidPop{0%{transform:none}30%{transform:translate3d(0,8px,0) rotate(-2deg)}60%{transform:translate3d(35px,-72px,0) rotate(18deg)}100%{transform:translate3d(115px,-165px,0) rotate(42deg);opacity:0}}@keyframes rewardPackDrop{0%{transform:none}35%{transform:translateY(9px) scale(1.025)}100%{transform:translateY(115px) scale(.9);opacity:0}}
+.reward-burst{position:absolute;z-index:7;left:50%;top:43%;width:210px;height:210px;translate:-50% -50%;pointer-events:none;opacity:0}.reward-burst.active{opacity:1}.reward-glow{position:absolute;inset:30px;border-radius:50%;background:radial-gradient(circle,#fff 0 8%,#fff5a8 18%,rgba(255,200,0,.58) 43%,transparent 72%);transform:scale(.3);opacity:0}.reward-burst.active .reward-glow{animation:rewardGlow .72s cubic-bezier(.2,.9,.2,1)}@keyframes rewardGlow{0%{transform:scale(.2);opacity:0}32%{transform:scale(1.25);opacity:1}100%{transform:scale(1.7);opacity:0}}
+.reward-star{position:absolute;left:50%;top:50%;color:var(--reward-yellow);font-size:25px;text-shadow:0 3px 0 var(--reward-yellow-dark);opacity:0}.reward-burst.active .reward-star{animation:rewardStar .78s cubic-bezier(.18,.8,.24,1) forwards}.reward-star.s1{--x:-82px;--y:-78px}.reward-star.s2{--x:86px;--y:-58px;animation-delay:.03s!important}.reward-star.s3{--x:-98px;--y:38px;animation-delay:.06s!important}.reward-star.s4{--x:88px;--y:57px;animation-delay:.09s!important}.reward-star.s5{--x:4px;--y:-106px;animation-delay:.12s!important}@keyframes rewardStar{0%{transform:translate(-50%,-50%) scale(.2) rotate(0);opacity:0}25%{opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.15) rotate(150deg);opacity:0}}
+.photo-card{border:2px solid rgba(255,255,255,.16);box-shadow:0 7px 0 rgba(0,0,0,.22),0 16px 27px rgba(0,0,0,.25)}.reveal-deck .photo-card.carousel-active{animation:rewardCardLand .38s cubic-bezier(.14,1.22,.3,1) both}@keyframes rewardCardLand{0%{opacity:0;transform:translate3d(var(--enter-x,30px),28px,0) scale(.84) rotate(2deg)}70%{opacity:1;transform:translate3d(0,-5px,0) scale(1.025)}100%{transform:none}}
+.carousel-nav,.small-button,.viewer-button{border:0;border-bottom:4px solid rgba(0,0,0,.25);background:linear-gradient(#38bdf8,var(--reward-blue));color:#fff;font-weight:900;box-shadow:0 4px 0 rgba(0,0,0,.15)}.carousel-nav:active,.small-button:active,.viewer-button:active{transform:translateY(3px);border-bottom-width:1px}.reveal-counter{font-weight:900;color:#efe9dd}
+@media(max-width:600px){.reward-burst{width:180px;height:180px}.pack-wrap{filter:drop-shadow(0 9px 0 rgba(0,0,0,.16)) drop-shadow(0 19px 18px rgba(0,0,0,.3))}}
+
+/* Reward sound control */
+.topbar-actions{display:flex;align-items:center;gap:7px}.sound-toggle{display:flex;align-items:center;justify-content:center;gap:5px;min-width:76px}.sound-icon{font-size:1rem;line-height:1}.sound-label{font-size:.64rem;letter-spacing:.02em}.sound-toggle[aria-pressed="false"]{opacity:.68;background:rgba(255,255,255,.065);box-shadow:none}.sound-toggle[aria-pressed="false"] .sound-icon{text-decoration:line-through}@media(max-width:370px){.sound-toggle{min-width:43px;padding-left:9px;padding-right:9px}.sound-label{display:none}.topbar-actions{gap:5px}}
 </style>
 </head>
 <body>
@@ -59,7 +88,7 @@ body{overscroll-behavior-y:none;background:radial-gradient(circle at 50% -10%,#2
   <main class="app-shell">
     <header class="topbar glass">
       <div><p class="eyebrow">PHOTOGRAPHY COLLECTIONS</p><h1>Frame Packs</h1></div>
-      <button id="libraryButton" class="icon-button" type="button" aria-label="Open collection"><span id="ownedCount">0</span> ◈</button>
+      <div class="topbar-actions"><button id="soundToggle" class="icon-button sound-toggle" type="button" aria-label="Turn reward sounds off" aria-pressed="true"><span class="sound-icon" aria-hidden="true">♪</span><span class="sound-label">Sound</span></button><button id="libraryButton" class="icon-button" type="button" aria-label="Open collection"><span id="ownedCount">0</span> ◈</button></div>
     </header>
 
     <section class="pack-browser" aria-labelledby="packBrowserTitle">
@@ -68,7 +97,7 @@ body{overscroll-behavior-y:none;background:radial-gradient(circle at 50% -10%,#2
     </section>
 
     <section id="openingStage" class="opening-stage" aria-live="polite">
-      <div id="flash" class="flash"></div>
+      <div id="flash" class="flash"></div><div id="rewardBurst" class="reward-burst" aria-hidden="true"><span class="reward-glow"></span><span class="reward-star s1">★</span><span class="reward-star s2">★</span><span class="reward-star s3">★</span><span class="reward-star s4">★</span><span class="reward-star s5">★</span></div>
       <div id="particleLayer" class="particle-layer" aria-hidden="true"></div>
       <div id="packWrap" class="pack-wrap">
         <button id="pack" class="pack" type="button" aria-label="Swipe to rip open">
@@ -86,7 +115,12 @@ body{overscroll-behavior-y:none;background:radial-gradient(circle at 50% -10%,#2
 
     <section id="revealSection" class="reveal-section hidden">
       <div class="section-title"><div><p class="eyebrow">PACK OPENED</p><h2>Your photos</h2></div><button id="anotherButton" class="small-button" type="button">Another pack</button></div>
-      <div id="revealDeck" class="reveal-deck"></div>
+      <div class="reveal-carousel-shell">
+        <button id="revealPrev" class="carousel-nav carousel-prev" type="button" aria-label="Previous revealed photo">‹</button>
+        <div id="revealDeck" class="reveal-deck" aria-label="Revealed photo carousel"></div>
+        <button id="revealNext" class="carousel-nav carousel-next" type="button" aria-label="Next revealed photo">›</button>
+      </div>
+      <div id="revealCounter" class="reveal-counter" aria-live="polite"></div>
     </section>
 
     <section id="collectionSection" class="collection-section">
@@ -161,8 +195,16 @@ const $ = selector => document.querySelector(selector);
 const tabs = $('#packTabs'), pack = $('#pack'), packImage = $('#packImage'), packName = $('#packName'), packLabel = $('#packLabel'), packMeta = $('#packMeta');
 const openButton = $('#openButton'), packWrap = $('#packWrap'), revealSection = $('#revealSection'), revealDeck = $('#revealDeck'), collectionGrid = $('#collectionGrid');
 const collection = new Set(JSON.parse(localStorage.getItem('glassdropCollection') || '[]'));
-let activeFolder = folders[0], opening = false, rippingGesture = false, ripStartX = 0, ripDistance = 0, ripTarget = 0, ripVisual = 0, ripFrame = 0, packSwipe = false, swipeStartX = 0, swipeStartY = 0, swipeX = 0, viewerItems = [], viewerIndex = 0, viewerDragX = 0, viewerStartX = 0;
+let activeFolder = folders[0], opening = false, rippingGesture = false, ripStartX = 0, ripDistance = 0, ripTarget = 0, ripVisual = 0, ripFrame = 0, packSwipe = false, swipeStartX = 0, swipeStartY = 0, swipeX = 0, viewerItems = [], viewerIndex = 0, viewerDragX = 0, viewerStartX = 0, revealItems = [], revealIndex = 0, revealStartX = 0, revealDragX = 0;
 const haptic = pattern => { try { if(navigator.vibrate) navigator.vibrate(pattern); } catch(_) {} };
+const rewardHaptic={touch:()=>haptic(9),tick:()=>haptic(13),ready:()=>haptic([18,24,18]),open:()=>haptic([24,26,48,32,78]),card:()=>haptic([10,18,14])};
+let soundEnabled=localStorage.getItem('framePacksSound')!=='off',audioContext=null;
+function getAudioContext(){if(!audioContext){const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return null;audioContext=new AudioCtx()}if(audioContext.state==='suspended')audioContext.resume();return audioContext}
+function tone(frequency,start,duration,type='sine',volume=.08){if(!soundEnabled)return;const ctx=getAudioContext();if(!ctx)return;const oscillator=ctx.createOscillator(),gain=ctx.createGain();oscillator.type=type;oscillator.frequency.setValueAtTime(frequency,ctx.currentTime+start);gain.gain.setValueAtTime(.0001,ctx.currentTime+start);gain.gain.exponentialRampToValueAtTime(volume,ctx.currentTime+start+.012);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+start+duration);oscillator.connect(gain);gain.connect(ctx.destination);oscillator.start(ctx.currentTime+start);oscillator.stop(ctx.currentTime+start+duration+.03)}
+const rewardSound={grab:()=>tone(330,0,.06,'sine',.045),tick:()=>tone(520,0,.055,'triangle',.04),ready:()=>{tone(590,0,.07,'triangle',.05);tone(740,.075,.08,'triangle',.055)},open:()=>{tone(523,0,.13,'triangle',.07);tone(659,.07,.15,'triangle',.075);tone(784,.14,.18,'triangle',.08);tone(1047,.23,.28,'sine',.07)},card:()=>{tone(660,0,.07,'sine',.04);tone(880,.055,.09,'sine',.035)}};
+function updateSoundToggle(){const button=$('#soundToggle');if(!button)return;button.setAttribute('aria-pressed',String(soundEnabled));button.setAttribute('aria-label',soundEnabled?'Turn reward sounds off':'Turn reward sounds on');button.querySelector('.sound-icon').textContent=soundEnabled?'♪':'×';button.querySelector('.sound-label').textContent=soundEnabled?'Sound':'Muted'}
+function toggleSound(){soundEnabled=!soundEnabled;localStorage.setItem('framePacksSound',soundEnabled?'on':'off');updateSoundToggle();if(soundEnabled){getAudioContext();rewardSound.card()}}
+
 
 function loadPack(folder){
   if(window.PACK_DATA[folder]) return Promise.resolve(window.PACK_DATA[folder]);
@@ -186,7 +228,7 @@ function startRip(event){
   if(!onRipZone){packSwipe=true;swipeStartX=event.clientX;swipeStartY=event.clientY;swipeX=0;pack.classList.add('swiping');return}
   rippingGesture=true;ripStartX=event.clientX;ripDistance=0;ripTarget=0;
   pack.classList.remove('release-snap');pack.classList.add('rip-ready','dragging');
-  haptic(12);animateRipTab();
+  rewardHaptic.touch();rewardSound.grab();animateRipTab();
 }
 function moveRip(event){
   if(opening)return;
@@ -196,10 +238,10 @@ function moveRip(event){
   const track=Math.max(110,pack.clientWidth-86),previous=ripDistance;
   ripDistance=Math.max(0,Math.min(track,event.clientX-ripStartX));ripTarget=ripDistance;
   const progress=ripDistance/track,previousProgress=previous/track;
-  if(previousProgress<.35&&progress>=.35)haptic(10);
-  if(previousProgress<.68&&progress>=.68)haptic(16);
+  if(previousProgress<.35&&progress>=.35){rewardHaptic.tick();rewardSound.tick()}
+  if(previousProgress<.68&&progress>=.68){rewardHaptic.ready();rewardSound.ready()}
   pack.style.setProperty('--tear-progress',progress);
-  if(progress>=.88){rippingGesture=false;pack.classList.remove('rip-ready','dragging');cancelAnimationFrame(ripFrame);ripVisual=track;updateRip(track);haptic([22,28,55]);openPack()}
+  if(progress>=.88){rippingGesture=false;pack.classList.remove('rip-ready','dragging');cancelAnimationFrame(ripFrame);ripVisual=track;updateRip(track);rewardHaptic.ready();openPack()}
 }
 function animateRipTab(){
   cancelAnimationFrame(ripFrame);
@@ -228,7 +270,7 @@ async function endPackSwipe(){
   pack.classList.add(direction>0?'swipe-in-right':'swipe-in-left');setTimeout(()=>pack.classList.remove('swipe-in-left','swipe-in-right'),420);swipeX=0;
 }
 function updateRip(distance){pack.style.setProperty('--rip-x',`${distance}px`)}
-async function openPack(){if(opening)return;opening=true;rippingGesture=false;cancelAnimationFrame(ripFrame);pack.classList.remove('rip-ready','dragging','release-snap');pack.classList.add('ripping');openButton.disabled=true;haptic([28,22,52]);setTimeout(()=>{$('#flash').classList.add('active');makeParticles(12)},390);setTimeout(async()=>{const data=await loadPack(activeFolder);const pull=makePull(data),fragment=document.createDocumentFragment();revealDeck.innerHTML='';pull.forEach((item,index)=>{fragment.appendChild(createCard(item,index,true));collection.add(`${activeFolder}:${item.id}`)});revealDeck.appendChild(fragment);saveCollection();renderCollection();revealSection.classList.remove('hidden');revealSection.scrollIntoView({behavior:'smooth',block:'start'});$('#flash').classList.remove('active')},700)}
+async function openPack(){if(opening)return;opening=true;rippingGesture=false;cancelAnimationFrame(ripFrame);pack.classList.remove('rip-ready','dragging','release-snap');pack.classList.add('ripping');openButton.disabled=true;rewardHaptic.open();rewardSound.open();setTimeout(()=>{$('#flash').classList.add('active');const burst=$('#rewardBurst');burst.classList.remove('active');void burst.offsetWidth;burst.classList.add('active');makeParticles(8)},350);setTimeout(async()=>{const data=await loadPack(activeFolder);const pull=makePull(data),fragment=document.createDocumentFragment();revealItems=pull;revealIndex=0;revealDeck.innerHTML='';pull.forEach((item,index)=>{fragment.appendChild(createCard(item,index,true));collection.add(`${activeFolder}:${item.id}`)});revealDeck.appendChild(fragment);renderRevealCarousel(0);saveCollection();renderCollection();revealSection.classList.remove('hidden');revealSection.scrollIntoView({behavior:'smooth',block:'start'});$('#flash').classList.remove('active');setTimeout(()=>$('#rewardBurst').classList.remove('active'),850)},650)}
 function makePull(data){const items=[...data.items],count=Math.min(data.cardsPerPack||4,items.length);const pull=[];while(pull.length<count){let pool=Math.random()<.12?items.filter(i=>i.rarity==='LEGENDARY'):Math.random()<.38?items.filter(i=>i.rarity==='RARE'):items;if(!pool.length)pool=items;const item=pool[Math.floor(Math.random()*pool.length)];if(!pull.includes(item))pull.push(item)}return pull}
 function makeParticles(count){const layer=$('#particleLayer');layer.innerHTML='';for(let i=0;i<count;i++){const p=document.createElement('i');p.className='particle';const angle=Math.random()*Math.PI*2,distance=80+Math.random()*180;p.style.setProperty('--x',`${Math.cos(angle)*distance}px`);p.style.setProperty('--y',`${Math.sin(angle)*distance}px`);p.style.animationDelay=`${Math.random()*.12}s`;layer.appendChild(p)}}
 function enableCardSwipe(node,item,dealt){
@@ -244,8 +286,8 @@ function createCard(item,index=0,dealt=false){
   if(item.rarity==='LEGENDARY')node.classList.add('legendary');
   const img=node.querySelector('img');imageFallback(img);img.src=item.photo;img.alt=item.title;img.loading=dealt?'eager':'lazy';img.decoding='async';
   node.querySelector('.rarity').textContent=item.rarity||'PHOTO';node.querySelector('.item-subtitle').textContent=item.subtitle||'';node.querySelector('.item-title').textContent=item.title;
-  if(dealt){const positions=[[-18,-35,-6],[18,-18,5],[-10,4,-3],[12,24,4]],pos=positions[index%positions.length];node.style.setProperty('--spread',`${pos[0]}px`);node.style.setProperty('--rise',`${pos[1]}px`);node.style.setProperty('--angle',`${pos[2]}deg`);node.style.setProperty('--delay',`${index*70}ms`);if(index===3){const hint=document.createElement('span');hint.className='swipe-hint';hint.textContent='SWIPE CARD';node.querySelector('.photo-frame').appendChild(hint)}}
-  enableCardSwipe(node,item,dealt);return node
+  if(dealt&&index===0){const hint=document.createElement('span');hint.className='swipe-hint';hint.textContent='SWIPE PHOTO';node.querySelector('.photo-frame').appendChild(hint)}
+  if(!dealt)enableCardSwipe(node,item,false);else node.addEventListener('click',()=>openViewer(item));return node
 }
 async function renderCollection(){
   collectionGrid.innerHTML='';$('#ownedCount').textContent=collection.size;
@@ -255,15 +297,25 @@ async function renderCollection(){
   collectionGrid.appendChild(fragment)
 }
 
+function renderRevealCarousel(direction=0){
+  const cards=[...revealDeck.querySelectorAll('.photo-card')];
+  cards.forEach((card,index)=>{card.classList.toggle('carousel-active',index===revealIndex);card.classList.remove('carousel-dragging');card.style.transform='';card.style.opacity='';if(index===revealIndex)card.style.setProperty('--enter-x',`${direction<0?-24:24}px`)});
+  $('#revealCounter').textContent=revealItems.length?`${revealIndex+1} / ${revealItems.length}`:'';
+  $('#revealPrev').disabled=revealItems.length<2;$('#revealNext').disabled=revealItems.length<2;
+}
+function stepReveal(direction){if(revealItems.length<2)return;revealIndex=(revealIndex+direction+revealItems.length)%revealItems.length;renderRevealCarousel(direction);rewardHaptic.card();rewardSound.card()}
+function startRevealSwipe(event){if(revealItems.length<2)return;revealStartX=event.clientX;revealDragX=0;const card=revealDeck.querySelector('.carousel-active');card?.classList.add('carousel-dragging');revealDeck.setPointerCapture?.(event.pointerId)}
+function moveRevealSwipe(event){const card=revealDeck.querySelector('.carousel-active');if(!card?.classList.contains('carousel-dragging'))return;revealDragX=Math.max(-140,Math.min(140,event.clientX-revealStartX));card.style.transform=`translate3d(${revealDragX}px,0,0) rotate(${revealDragX*.025}deg)`;card.style.opacity=String(1-Math.min(.28,Math.abs(revealDragX)/480))}
+function endRevealSwipe(){const card=revealDeck.querySelector('.carousel-active');if(!card?.classList.contains('carousel-dragging'))return;card.classList.remove('carousel-dragging');card.style.transform='';card.style.opacity='';if(Math.abs(revealDragX)>48)stepReveal(revealDragX<0?1:-1);revealDragX=0}
 function currentViewerSource(){return viewerItems[viewerIndex]}
 function openViewer(item){
   viewerItems=[];
   for(const key of collection){const [folder,id]=key.split(':');const data=window.PACK_DATA[folder];const found=data?.items.find(entry=>entry.id===id);if(found)viewerItems.push(found)}
   if(!viewerItems.some(entry=>entry.id===item.id))viewerItems.unshift(item);
   viewerIndex=Math.max(0,viewerItems.findIndex(entry=>entry.id===item.id));
-  renderViewer();$('#photoViewer').classList.remove('hidden');$('#photoViewer').classList.add('viewer-open');document.body.classList.add('viewer-active');haptic(10);
+  renderViewer();$('#viewerImage').style.transform='';$('#photoViewer').classList.remove('hidden');$('#photoViewer').classList.add('viewer-open');document.body.classList.add('viewer-active');haptic(10);
 }
-function closeViewer(){$('#photoViewer').classList.add('hidden');$('#photoViewer').classList.remove('viewer-open','dragging');document.body.classList.remove('viewer-active');$('#viewerImage').style.transform='';}
+function closeViewer(){$('#viewerImage').style.transform='';$('#viewerImage').style.width='';$('#viewerImage').style.height='';$('#photoViewer').classList.add('hidden');$('#photoViewer').classList.remove('viewer-open','dragging');document.body.classList.remove('viewer-active');$('#viewerImage').style.transform='';}
 function renderViewer(){const item=currentViewerSource();if(!item)return;const img=$('#viewerImage');imageFallback(img);img.src=item.photo;img.alt=item.title;$('#viewerTitle').textContent=item.title;$('#viewerSubtitle').textContent=item.subtitle||'Photography';$('#viewerCounter').textContent=`${viewerIndex+1} / ${viewerItems.length}`;const canvas=$('#viewerCanvas');canvas.classList.remove('changing');void canvas.offsetWidth;canvas.classList.add('changing')}
 function stepViewer(direction){if(viewerItems.length<2)return;viewerIndex=(viewerIndex+direction+viewerItems.length)%viewerItems.length;renderViewer();haptic(8)}
 function startViewerSwipe(event){viewerStartX=event.clientX;viewerDragX=0;$('#photoViewer').classList.add('dragging')}
@@ -272,7 +324,8 @@ function endViewerSwipe(){if(!$('#photoViewer').classList.contains('dragging'))r
 function saveCollection(){localStorage.setItem('glassdropCollection',JSON.stringify([...collection]))}
 function resetPack(scroll=true){opening=false;rippingGesture=false;ripDistance=0;ripTarget=0;ripVisual=0;cancelAnimationFrame(ripFrame);updateRip(0);pack.classList.remove('ripping','rip-ready','dragging','release-snap');void pack.offsetWidth;pack.style.opacity='';openButton.disabled=false;revealSection.classList.add('hidden');if(scroll)$('#openingStage').scrollIntoView({behavior:'smooth',block:'center'})}
 pack.addEventListener('pointerdown',startRip);pack.addEventListener('pointermove',moveRip);pack.addEventListener('pointerup',endRip);pack.addEventListener('pointercancel',endRip);openButton.addEventListener('click',()=>{if(!opening){pack.classList.add('rip-ready');setTimeout(()=>pack.classList.remove('rip-ready'),600)}});
-$('#viewerClose').addEventListener('click',closeViewer);$('#viewerPrev').addEventListener('click',()=>stepViewer(-1));$('#viewerNext').addEventListener('click',()=>stepViewer(1));$('#viewerCanvas').addEventListener('pointerdown',startViewerSwipe);$('#viewerCanvas').addEventListener('pointermove',moveViewerSwipe);$('#viewerCanvas').addEventListener('pointerup',endViewerSwipe);$('#viewerCanvas').addEventListener('pointercancel',endViewerSwipe);document.addEventListener('keydown',event=>{if($('#photoViewer').classList.contains('hidden'))return;if(event.key==='Escape')closeViewer();if(event.key==='ArrowLeft')stepViewer(-1);if(event.key==='ArrowRight')stepViewer(1)});
+$('#soundToggle').addEventListener('click',toggleSound);updateSoundToggle();$('#revealPrev').addEventListener('click',()=>stepReveal(-1));$('#revealNext').addEventListener('click',()=>stepReveal(1));revealDeck.addEventListener('pointerdown',startRevealSwipe,{passive:true});revealDeck.addEventListener('pointermove',moveRevealSwipe,{passive:true});revealDeck.addEventListener('pointerup',endRevealSwipe,{passive:true});revealDeck.addEventListener('pointercancel',endRevealSwipe,{passive:true});
+$('#viewerClose').addEventListener('click',closeViewer);$('#photoViewer .viewer-backdrop').addEventListener('click',closeViewer);$('#viewerPrev').addEventListener('click',()=>stepViewer(-1));$('#viewerNext').addEventListener('click',()=>stepViewer(1));$('#viewerCanvas').addEventListener('pointerdown',startViewerSwipe);$('#viewerCanvas').addEventListener('pointermove',moveViewerSwipe);$('#viewerCanvas').addEventListener('pointerup',endViewerSwipe);$('#viewerCanvas').addEventListener('pointercancel',endViewerSwipe);document.addEventListener('keydown',event=>{if($('#photoViewer').classList.contains('hidden'))return;if(event.key==='Escape')closeViewer();if(event.key==='ArrowLeft')stepViewer(-1);if(event.key==='ArrowRight')stepViewer(1)});
 $('#anotherButton').addEventListener('click',()=>resetPack(true));$('#libraryButton').addEventListener('click',()=>$('#collectionSection').scrollIntoView({behavior:'smooth'}));$('#resetButton').addEventListener('click',()=>{collection.clear();saveCollection();renderCollection()});
 (async()=>{await Promise.all(folders.map(loadPack));await renderTabs();if(activeFolder)await selectFolder(activeFolder);await renderCollection()})();
 
